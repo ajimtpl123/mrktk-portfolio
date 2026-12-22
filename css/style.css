@@ -849,3 +849,38 @@ img { max-width: 100%; }
   .sc.il, .il-circle { transition: none; }
   .il-circle.pulse, .il-slide .il-cut, .il-slide .il-left > *, .il-th.swap img { animation-duration: .01ms !important; animation-delay: 0s !important; }
 }
+
+
+/* =====================================================================
+   STATEMENT: kalimat panjang di bawah headline, berjalan ke kiri saat di-scroll (section dikunci di layar).
+   Semua aturan di sini hanya berlaku di dalam .stmt. Efek aktif kalau JavaScript jalan (class is-on).
+   Kalau pengunjung mematikan animasi di perangkatnya, kalimatnya tampil biasa (diam) tanpa efek.
+   ===================================================================== */
+.stmt { position: relative; background: var(--hero-bg); color: var(--hero-ink); }
+.stmt-pin { padding: 14vh 5vw; }
+.stmt-line { font-family: var(--head); font-weight: 500; font-size: clamp(2rem, 6vw, 4rem); line-height: 1.25; letter-spacing: -.03em; }
+.stmt.is-on { height: 520vh; }   /* tinggi awal; JavaScript menghitung ulang sesuai panjang kalimat */
+.stmt.is-on .stmt-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; align-items: center; padding: 0; }
+.stmt.is-on .stmt-line { width: max-content; white-space: nowrap; font-size: clamp(2.6rem, 7.4vw, 9rem); line-height: 1.15; margin-top: -5vh; will-change: transform; transform: translate3d(100vw, 0, 0); }
+
+/* kotak warna di belakang kata */
+.stmt .sx-chip { position: relative; display: inline-block; padding: .02em .2em .07em; margin: 0 .06em; border-radius: .13em; color: #0D0D0E; line-height: 1.04; letter-spacing: -.02em;
+              box-shadow: .05em .07em 0 rgba(0, 0, 0, .6); transform: rotate(var(--r, 0deg)); }
+.stmt .sx-lime   { background: linear-gradient(100deg, #C6FF3D, #4DF08A); }
+.stmt .sx-pink   { background: linear-gradient(100deg, #FFB8EC, #FF86D6); }
+.stmt .sx-orange { background: linear-gradient(100deg, #FF7A18, #FF9A3D); }
+.stmt .sx-violet { background: linear-gradient(100deg, #2B45FF, #B14CFF); color: #fff; }
+.stmt .sx-has { margin-right: 1.5em; }
+/* stiker kecil miring di atas kotak */
+.stmt .sx-stk { position: absolute; font-size: .32em; font-weight: 700; letter-spacing: 0; line-height: 1; padding: .24em .55em .3em; border-radius: .24em; color: #fff;
+             box-shadow: .12em .16em 0 rgba(0, 0, 0, .55); transform: rotate(var(--r, -8deg)); white-space: nowrap; }
+.stmt .sx-s-orange { background: linear-gradient(135deg, #FF7A18, #FF4D00); }
+.stmt .sx-s-pink   { background: linear-gradient(135deg, #F22DAA, #B14CFF); }
+/* pasangan kotak: kotak kedua turun ke bawah-kiri */
+.stmt .sx-pair { position: relative; display: inline-block; }
+.stmt .sx-pair .sx-drop { position: absolute; left: -.55em; top: 100%; margin-top: .12em; white-space: nowrap; }
+.stmt .sx-ico { display: inline-block; width: .85em; height: .85em; vertical-align: -.08em; margin: 0 .12em; }
+/* dekorasi yang muncul-hilang di layar (posisi tetap, diatur JavaScript) */
+.stmt .sx-deco { display: none; }
+.stmt.is-on .sx-deco { display: block; position: absolute; left: var(--x); top: var(--y); width: var(--s); height: var(--s); translate: -50% -50%; opacity: 0; pointer-events: none; will-change: transform, opacity; }
+@media (max-width: 640px) { .stmt.is-on .stmt-line { font-size: clamp(2.4rem, 12vw, 4.5rem); } .stmt.is-on .sx-deco { --s: 17vw !important; } }
