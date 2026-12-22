@@ -81,11 +81,30 @@
   </div>
 </header>
 
+<!-- ===== STATEMENT: kalimat panjang yang berjalan ke kiri saat di-scroll (di bawah headline, sebelum Resume) =====
+     GANTI KALIMAT: edit teks di dalam <p class="stmt-line"> (tetap satu baris panjang, jangan dipecah jadi beberapa <p>).
+     Kotak berwarna:  <span class="sx-chip sx-lime">kata</span>   warna: sx-lime | sx-pink | sx-orange | sx-violet   (--r = kemiringan)
+     Stiker kecil miring di atas kotak: tulis <span class="sx-stk sx-s-orange">Teks</span> di DALAM .sx-chip, dan tambahkan class has-stk pada .sx-chip supaya ada ruang.
+     Pasangan kotak (satu turun ke bawah): bungkus dengan <span class="sx-pair"> ... </span>, kotak kedua diberi class sx-drop.
+     Ikon kecil di dalam kalimat: <svg class="sx-ico" viewBox="0 0 100 100"><use href="#s-wheel" fill="url(#g2)"/></svg>  (bentuk: s-flower, s-star, s-wheel, s-dots)
+     Dekorasi yang muncul-hilang di layar: <svg class="sx-deco">. data-in & data-out = kapan muncul & hilang (0 = awal section, 1 = akhir), data-spin = kecepatan putar,
+     --x dan --y = posisi, --s = ukuran. Kecepatan & posisi akhir kalimat diatur di js/script.js (cari "Statement"). -->
+<section class="stmt" id="statement" aria-label="About my design work">
+  <div class="stmt-pin">
+    <p class="stmt-line">Turning ideas into <span class="sx-chip sx-violet sx-has" style="--r:-1.5deg">bold brands<span class="sx-stk sx-s-orange" style="--r:-9deg; right:-12%; top:-36%">Logo</span><span class="sx-stk sx-s-pink" style="--r:7deg; right:-22%; top:22%">Mascot</span></span>, feeds that stop the scroll and <span class="sx-chip sx-pink" style="--r:1deg">characters</span><svg class="sx-ico" viewBox="0 0 100 100" aria-hidden="true"><use href="#s-flower" fill="url(#g1)"/></svg> with attitude. <span class="sx-pair"><span class="sx-chip sx-orange" style="--r:-1deg">Loud colors</span><span class="sx-chip sx-lime sx-drop" style="--r:1.5deg">clean layouts</span></span> and zero boring designs. Let's <svg class="sx-ico" viewBox="0 0 100 100" aria-hidden="true"><use href="#s-wheel" fill="url(#g2)"/></svg> make something <span class="sx-chip sx-lime" style="--r:-1deg">good</span>.</p>
+
+    <svg class="sx-deco" viewBox="0 0 100 100" aria-hidden="true" data-in=".02" data-out=".24" data-spin="1" style="--x:80%; --y:17%; --s:9vw"><use href="#s-flower" fill="url(#g1)"/></svg>
+    <svg class="sx-deco" viewBox="0 0 100 100" aria-hidden="true" data-in=".18" data-out=".42" data-spin="-1.4" style="--x:14%; --y:76%; --s:8vw"><use href="#s-wheel" fill="url(#g2)"/></svg>
+    <svg class="sx-deco" viewBox="0 0 100 100" aria-hidden="true" data-in=".36" data-out=".6" data-spin=".8" style="--x:72%; --y:78%; --s:7.5vw"><use href="#s-star" fill="url(#g3)"/></svg>
+    <svg class="sx-deco" viewBox="0 0 100 100" aria-hidden="true" data-in=".52" data-out=".76" data-spin="1.2" style="--x:22%; --y:16%; --s:9vw"><use href="#s-dots" fill="url(#g4)"/></svg>
+    <svg class="sx-deco" viewBox="0 0 100 100" aria-hidden="true" data-in=".7" data-out=".96" data-spin="-1" style="--x:84%; --y:70%; --s:8vw"><use href="#s-flower" fill="url(#g2)"/></svg>
+  </div>
+</section>
+
 <!-- Teks yang berjalan diambil dari data-text. Ganti isinya kalau mau teks lain. -->
 
 <section class="sec resume" id="resume">
   <!-- RUNNING TEXT MELENGKUNG: data-curve = arch | wave | swirl (bentuk garis, diatur di js/script.js bagian 2) -->
-  <div class="cmq" aria-hidden="true" data-text="Resume" data-curve="arch"></div>
   <div class="wrap">
     <div class="bio">
       <figure class="portrait">
@@ -118,7 +137,7 @@
       <p class="stats-t">My experience</p>
       <button class="stat" type="button" data-pop="exp" aria-haspopup="dialog"><b data-to="2"><span class="n">2</span><i>+</i></b><span>Years of experience<br>freelance &amp; full-time</span><em class="go" aria-hidden="true">+</em></button>
       <button class="stat" type="button" data-pop="projects" aria-haspopup="dialog"><b data-to="300"><span class="n">300</span><i>+</i></b><span>Projects delivered<br>to clients</span><em class="go" aria-hidden="true">+</em></button>
-      <button class="stat" type="button" data-pop="skills" aria-haspopup="dialog"><b data-to="5"><span class="n">5</span><i>+</i></b><span>Creative skills</span><em class="go" aria-hidden="true">+</em></button>
+      <button class="stat" type="button" data-pop="skills" aria-haspopup="dialog"><b data-to="3"><span class="n">3</span><i>+</i></b><span>Creative skills</span><em class="go" aria-hidden="true">+</em></button>
     </div>
 
     <!-- TOOLS: gambar images/tools.png sudah berwarna sama dengan teks "Mijil Taji" -->
