@@ -1238,3 +1238,45 @@ if (hasMouse) {
     if (Math.abs(dx) > 50) { if (dx < 0) next(); else prev(); arm(); }
   });
 })();
+
+
+/* ===== 1f. Statement: kalimat panjang berjalan ke kiri saat di-scroll (section dikunci di layar, di bawah headline) =====
+   Teksnya ada di index.html (cari "STATEMENT"). Yang bisa diatur di sini:
+   LENGTH   makin kecil, teks makin cepat habis (makin pendek jarak scroll). 1 = pas mengikuti scroll
+   END_AT   posisi ujung kalimat saat selesai, dari 0 (kiri layar) sampai 1 (kanan layar)
+   HOLD_IN  jeda di awal sebelum teks mulai bergerak, HOLD_OUT jeda di akhir sebelum lanjut ke section Resume (0 sampai 1) */
+(function () {
+  var sec = document.querySelector('.stmt'); if (!sec) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;     /* pengunjung mematikan animasi: tampil diam */
+  var line = sec.querySelector('.stmt-line'), decos = [].slice.call(sec.querySelectorAll('.sx-deco'));
+  var LENGTH = 0.6, END_AT = 0.8, HOLD_IN = 0.02, HOLD_OUT = 0.12;
+  var vw = 0, W = 0, dist = 1, ticking = false;
+
+  function update() {
+    ticking = false;
+    var p = Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / dist));                    /* progress section: 0 sampai 1 */
+    var t = Math.min(1, Math.max(0, (p - HOLD_IN) / (1 - HOLD_IN - HOLD_OUT)));                   /* progress gerak teks */
+    line.style.transform = 'translate3d(' + (vw + (END_AT * vw - W - vw) * t).toFixed(1) + 'px,0,0)';
+    decos.forEach(function (d) {
+      var a = +d.dataset.in, b = +d.dataset.out, k = (p - a) / (b - a);
+      if (k <= 0 || k >= 1) { if (d.style.opacity !== '0') d.style.opacity = 0; return; }
+      var pop = Math.min(1, Math.sin(Math.PI * k) * 2.4);                                          /* muncul & hilang cepat, di tengah penuh */
+      d.style.opacity = pop.toFixed(2);
+      d.style.transform = 'rotate(' + (k * 260 * (+d.dataset.spin || 1)).toFixed(1) + 'deg) scale(' + (0.35 + 0.65 * pop).toFixed(3) + ')';
+    });
+  }
+  function measure() {
+    vw = window.innerWidth; W = line.offsetWidth;
+    dist = Math.max(1, (vw - (END_AT * vw - W)) * LENGTH / (1 - HOLD_IN - HOLD_OUT));              /* jarak scroll yang dipakai section ini */
+    sec.style.height = (window.innerHeight + dist) + 'px';
+    update();
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+
+  sec.classList.add('is-on');
+  measure();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', measure);
+  window.addEventListener('load', measure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);   /* ukur ulang setelah font selesai dimuat */
+})();
