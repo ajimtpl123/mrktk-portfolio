@@ -9,7 +9,7 @@
 
   function clamp(v) { return Math.min(1, Math.max(0, v)); }
 
-  /* ukuran sama dengan section "Turning ideas"; dikecilkan hanya kalau kalimat terpanjang tidak muat */
+  /* ukuran dari CSS; dikecilkan hanya kalau kalimat terpanjang tidak muat */
   function fit() {
     sec.style.removeProperty('--ab-size');
     var size = parseFloat(getComputedStyle(pages[0]).fontSize);
