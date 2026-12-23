@@ -25,7 +25,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500&family=Archivo+Narrow:wght@500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <!-- menandai bahwa JavaScript aktif (dipakai CSS untuk menyembunyikan headline sebelum efek huruf mulai); pengaman 2,5 detik kalau script gagal -->
 <script>document.documentElement.classList.add('js'); setTimeout(function () { document.documentElement.classList.add('fx-ready'); }, 2500);</script>
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=exp2">
 </head>
 <body>
 <a class="skip-link" href="#resume">Skip to content</a>
@@ -644,7 +644,7 @@
 
 <!-- ================= POP UP (terbuka saat kotak di "My experience" diklik) =================
      Pop up SKILLS: tambah/hapus skill dengan menambah/menghapus baris <li> di bawah.
-     Pop up EXPERIENCE: tambah/ubah pengalaman kerja dengan menambah/mengubah baris <li> di <ul class="pop-jobs"> (tahun, posisi di perusahaan, deskripsi singkat). -->
+     Pop up EXPERIENCE: tambah/ubah pengalaman kerja dengan menambah/mengubah baris <li> di <ol> pada pop-exp (tahun, posisi di perusahaan, deskripsi singkat). -->
 <div class="pop" id="pop-skills" role="dialog" aria-modal="true" aria-labelledby="pop-skills-t" hidden>
   <div class="pop-bg" data-close></div>
   <div class="pop-box" style="--c1:#FF7A18; --c2:#F22DAA; --fg:#0D0D0E">
@@ -683,14 +683,14 @@
 
 <div class="pop" id="pop-exp" role="dialog" aria-modal="true" aria-labelledby="pop-exp-t" hidden>
   <div class="pop-bg" data-close></div>
-  <div class="pop-box xp">
-    <div class="xp-top"><h3 id="pop-exp-t">Where I’ve <span class="serif">worked</span></h3><button class="pop-x" type="button" data-close aria-label="Close">&times;</button></div>
+  <div class="pop-box xp" style="--c1:#8B5CF6; --c2:#FF5252; --fg:#0D0D0E">
+    <div class="pop-top"><h3 id="pop-exp-t">Experience</h3><button class="pop-x" type="button" data-close aria-label="Close">&times;</button></div>
     <div class="pop-body">
     <ol>
-      <li style="--c:#2B45FF"><time>2026</time><h3>Graphic Designer<span>PT. Spend Group International</span></h3><p>Creating design requirements for social media, marketing kits, and UI assets for a live-streaming application.</p></li>
-      <li style="--c:#F22DAA"><time>2025</time><h3>Freelance Pattern Designer<span>SATTKA</span></h3><p>Making patterns for pashmina products.</p></li>
-      <li style="--c:#FF7A18"><time>2024</time><h3>Warehouse Crew<span>PT. Yomart Rukun Selalu</span></h3><p>Warehouse crew and stock opname.</p></li>
-      <li style="--c:#00A99D"><time>2023</time><h3>Freelance Graphic Designer<span>HANSAMU RAMEN</span></h3><p>Designing ornaments and fixtures for the café.</p></li>
+      <li><time>2026</time><h3>Graphic Designer<span>PT. Spend Group International</span></h3><p>Creating design requirements for social media, marketing kits, and UI assets for a live-streaming application.</p></li>
+      <li><time>2025</time><h3>Freelance Pattern Designer<span>SATTKA</span></h3><p>Making patterns for pashmina products.</p></li>
+      <li><time>2024</time><h3>Warehouse Crew<span>PT. Yomart Rukun Selalu</span></h3><p>Warehouse crew and stock opname.</p></li>
+      <li><time>2023</time><h3>Freelance Graphic Designer<span>HANSAMU RAMEN</span></h3><p>Designing ornaments and fixtures for the café.</p></li>
     </ol>
     </div>
   </div>
